@@ -1,0 +1,2 @@
+# This lab runs on Linux (Codespaces, Docker). Keep LF endings so shell scripts work.
+* text=auto eol=lf
