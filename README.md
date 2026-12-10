@@ -48,8 +48,11 @@ username: admin
 password: SecretPassword
 ```
 
-You should see the two office computers, `office-1` and `office-2`, reporting as agents. That is Stage 00. Each stage
-folder has its own README with the attack to run next against the running lab.
+You should see the two office computers, `office-1` and `office-2`, reporting as agents. That is Stage 00.
+
+Unlike my other labs, where each stage has its own setup to start, here the **whole office runs from this one
+`docker-compose.yml` at the project root, started once**. The stage folders have no compose file of their own: each is
+just a README and a short script that runs one attack against the same running lab.
 
 Stages 02 and up add a little to the office computers (what the agent watches) and to the server (active response). If
 you pulled those stages after first starting the lab, apply them once:
