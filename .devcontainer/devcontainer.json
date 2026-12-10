@@ -9,5 +9,6 @@
     "memory": "16gb",
     "storage": "32gb"
   },
-  "postCreateCommand": "bash .devcontainer/setup.sh"
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "sudo sysctl -w vm.max_map_count=262144 || true"
 }
