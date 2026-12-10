@@ -16,6 +16,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && apt-get clean && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /run/sshd
 
+# tell the Wazuh agent to read the SSH log, so logins and failures reach the server as alerts
+RUN printf '%s\n' \
+  '<ossec_config>' \
+  '  <localfile>' \
+  '    <log_format>syslog</log_format>' \
+  '    <location>/var/log/auth.log</location>' \
+  '  </localfile>' \
+  '</ossec_config>' >> /var/ossec/etc/ossec.conf
+
 # a staff login the attacker will try to guess in a later stage
 RUN useradd -m -s /bin/bash -g users staff && echo 'staff:Password123' | chpasswd
 
