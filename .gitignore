@@ -1,0 +1,2 @@
+# Lab TLS certificates and keys, generated on first run (never commit keys)
+config/wazuh_indexer_ssl_certs/

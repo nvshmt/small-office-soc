@@ -1,0 +1,14 @@
+{
+  "name": "small-office-soc",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "onCreateCommand": "sudo sysctl -w vm.max_map_count=262144 && docker compose -f generate-indexer-certs.yml run --rm generator",
+  "postStartCommand": "sudo sysctl -w vm.max_map_count=262144"
+}
