@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && mkdir -p /run/sshd
 
 # a staff login the attacker will try to guess in a later stage
-RUN useradd -m -s /bin/bash staff && echo 'staff:Password123' | chpasswd
+RUN useradd -m -s /bin/bash -g users staff && echo 'staff:Password123' | chpasswd
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
