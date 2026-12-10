@@ -34,7 +34,7 @@ Open the dashboard (Ports tab, port 443; sign in `admin` / `SecretPassword`). On
 You can also check from the command line, which is quicker:
 
 ```bash
-docker exec wazuh.manager /var/ossec/bin/agent_control -l
+docker compose exec wazuh.manager /var/ossec/bin/agent_control -l
 ```
 
 It lists both office computers with the status **Active**. That means each computer is reporting to the server, and the

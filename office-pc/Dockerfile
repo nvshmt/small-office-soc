@@ -6,7 +6,7 @@ FROM ubuntu:22.04
 ARG WAZUH_VERSION=4.14.11
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      curl gnupg openssh-server sudo ca-certificates procps \
+      curl gnupg openssh-server rsyslog sudo ca-certificates procps \
  && install -m 0755 -d /etc/apt/keyrings \
  && curl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --no-default-keyring --keyring gnupg-ring:/etc/apt/keyrings/wazuh.gpg --import \
  && chmod 644 /etc/apt/keyrings/wazuh.gpg \
