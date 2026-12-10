@@ -17,9 +17,10 @@ is a working lab where the two office computers report to the Wazuh server.
 
 ## Start the lab
 
-From the repo root:
+From the repo root (the top folder, **not** this `stage-00-the-lab` folder):
 
 ```bash
+cd /workspaces/small-office-soc
 docker compose up -d
 ```
 
