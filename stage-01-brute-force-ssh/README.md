@@ -36,10 +36,10 @@ You will see three things, newest at the top:
 | Rule | Level | What it means |
 |------|-------|---------------|
 | sshd: authentication success (rule 5715) | 3 | the attacker got in with the right password |
-| sshd: brute force trying to get access to the system (rule 5712) | 10 | Wazuh joined the many failures into one brute-force alert |
+| User missed the password more than one time (rule 2502) | 10 | Wazuh joined the many failures into one brute-force alert (MITRE T1110) |
 | sshd: authentication failed (rule 5760) | 5 | each wrong password, one line per try |
 
-The **brute force** alert (rule 5712, level 10) is the one that matters: a single wrong password is nothing, but
+The **brute force** alert (rule 2502, level 10) is the one that matters: a single wrong password is nothing, but
 Wazuh counts the burst and raises the alarm. Click any alert to see the agent, the attacker's address and the
 exact log line it came from.
 
