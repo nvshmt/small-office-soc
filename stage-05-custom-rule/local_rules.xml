@@ -1,0 +1,18 @@
+<!-- Author: Novi Sushmita -->
+<!-- Stage 05: a detection rule of my own.
+     "it-backup" is a honeypot account on the office computers. No real person ever uses it, so any
+     SSH attempt against it is someone poking at the machine. The default rules treat it like any
+     other failed login (low level); this rule raises it to level 12 so it stands out. -->
+<group name="local,syslog,sshd,">
+
+  <rule id="100100" level="12">
+    <if_group>sshd</if_group>
+    <field name="dstuser">it-backup</field>
+    <description>Honeypot account "it-backup" was targeted over SSH - no real user owns this login.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_failures,attack,</group>
+  </rule>
+
+</group>

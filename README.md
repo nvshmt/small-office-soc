@@ -17,14 +17,13 @@ and then blocked".
 | Stage | What happens |
 |------|---------------|
 | 00 · The lab | Start the Wazuh server, two office computers and an attacker. The computers report in and show up on the dashboard. |
-| 01 · First alerts | Everyday activity becomes alerts: a login, a new file, a `sudo` command. |
-| 02 · Brute force SSH | The attacker guesses an office password; Wazuh flags the repeated failures, then the break-in. |
-| 03 · File integrity | A system file is changed quietly; Wazuh reports exactly what changed and when. |
-| 04 · Suspicious account | A hidden admin account and a dangerous command; Wazuh raises the alarm. |
-| 05 · Vulnerable software | Scan the office computers for software with known security holes. |
-| 06 · Custom rule | Write a detection rule of my own and cut down the false alarms. |
-| 07 · Active response | Wazuh blocks the attacker's address on its own, right after the attack. |
-| 08 · Incident report | Turn the alerts into a short incident report, the way an analyst would. |
+| 01 · Brute force SSH | The attacker guesses an office password; Wazuh flags the repeated failures, then the break-in. |
+| 02 · File integrity | A system file is changed quietly; Wazuh reports exactly what changed and when. |
+| 03 · Suspicious account | A new admin account and a dangerous `sudo` command; Wazuh raises the alarm. |
+| 04 · Vulnerable software | The office computers run software with known security holes; Wazuh lists the CVEs. |
+| 05 · Custom rule | Write a detection rule of my own to catch what the default rules miss. |
+| 06 · Active response | Wazuh blocks the attacker's address on its own, right after the attack. |
+| 07 · Incident report | Turn the alerts into a short incident report, the way an analyst would. |
 
 ## Run it
 
@@ -51,6 +50,14 @@ password: SecretPassword
 
 You should see the two office computers, `office-1` and `office-2`, reporting as agents. That is Stage 00. Each stage
 folder has its own README with the attack to run next against the running lab.
+
+Stages 02 and up add a little to the office computers (what the agent watches) and to the server (active response). If
+you pulled those stages after first starting the lab, apply them once:
+
+```bash
+docker compose up -d --build        # rebuild the office computers
+docker compose restart wazuh.manager  # reload the server config
+```
 
 To stop and clean up:
 

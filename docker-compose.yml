@@ -97,6 +97,9 @@ services:
     hostname: office-1
     container_name: soc-office-1
     restart: always
+    # let the agent block an attacker's address with iptables when active response fires (stage 06)
+    cap_add:
+      - NET_ADMIN
     depends_on:
       - wazuh.manager
 
@@ -105,6 +108,8 @@ services:
     hostname: office-2
     container_name: soc-office-2
     restart: always
+    cap_add:
+      - NET_ADMIN
     depends_on:
       - wazuh.manager
 
